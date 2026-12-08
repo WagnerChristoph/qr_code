@@ -1,0 +1,1 @@
+"""Unit tests for QR payload, symbol, mask, and error-correction behavior."""

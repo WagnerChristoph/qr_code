@@ -1,0 +1,1 @@
+"""Finite-field and Reed–Solomon components for QR error correction."""

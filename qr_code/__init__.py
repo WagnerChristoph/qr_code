@@ -1,0 +1,1 @@
+"""Educational QR-code encoder and decoder package."""
