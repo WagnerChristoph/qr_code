@@ -19,7 +19,7 @@ class GF2n:
         # a generator in this field (used e.g. for inverse calculation),
         # also called a (2^n - 1)-th primitive root of unity/element
         # (the increasing powers g^e generate all 2^n -1 distinct elements of this field)
-        self._g: int = generator  # a primitive element (root of unity) of this field that is used for fast multiplication
+        self._g: int = generator  # a primitive element (primitive root of unity) of this field that is used for fast multiplication
 
         self._field_size: int = 1 << self._n
         # lookup tables:
@@ -65,12 +65,12 @@ class GF2n:
             if val == 1 and e % max_exp:
                 raise ValueError("not a generator")
             val = self.mul(val, self._g)  # increase exponent by 1 by multiplying with the generator
-        # fill the last slot (at 2^n - 1) manually
+        # fill the last slot (at 2^n - 1) of the exp table manually
         self._exp_table[max_exp] = val
 
 
         # calculate the inverses
-        # As (Fermat Littles Theorem) g^(2^n - 1) = 1,
+        # as (Fermat Littles Theorem) g^(2^n - 1) = 1,
         # g^k * g^(2^n -k) - k = 1
         # so the inverse of g^k is at g^(2^n -k)
         for i in range(1, self._field_size):
